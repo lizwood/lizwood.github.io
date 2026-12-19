@@ -94,7 +94,7 @@
       margin-bottom: 1.75rem;
     }
 
-    /* Biography and portrait */
+    /* Biography and portrait — desktop */
 
     #about {
       display: grid;
@@ -222,9 +222,27 @@
       }
     }
 
-    /* Responsive layout */
+    /* Biography and portrait — mobile */
+
+    @media screen and (max-width: 40rem) {
+
+      #about {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+
+      #about .portrait {
+        grid-row: 1;
+        justify-self: center;
+        max-width: 15rem;
+      }
+
+    }
+
+    /* Responsive typography and spacing */
 
     @media (max-width: 37rem) {
+
       body {
         font-size: 1.0625rem;
       }
@@ -254,17 +272,21 @@
       .pub-list li {
         padding-block: 1.65rem 2rem;
       }
+
     }
 
     @media (max-width: 22.5rem) {
+
       .meta {
         flex-direction: column;
       }
+
     }
 
     /* Print layout */
 
     @media print {
+
       :root {
         --ink: black;
         --muted: #222;
@@ -303,6 +325,7 @@
       footer {
         padding: .75rem 0;
       }
+
     }
   </style>
 </head>
