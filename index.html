@@ -3,191 +3,687 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
   <title>Elizabeth Wood, PhD — Founder &amp; CEO, JURA Bio</title>
-  <meta name="description" content="Elizabeth Wood, PhD, is the founder and CEO of JURA Bio.">
+  <meta name="description" content="Elizabeth Wood, PhD, is the founder and CEO of JURA Bio. Explore her research on antibody discovery, molecular machine learning, and DNA synthesis.">
   <style>
-body {
-  box-sizing: border-box;
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem;
-  font-family: system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: #000;
-  background: #fff;
-}
-body * { font-size: inherit; }
-header { margin-bottom: 3rem; }
-h1 { margin: 0; font-size: inherit; line-height: 1.2; }
-header p { margin: .4rem 0 0; }
-section + section { margin-top: 2.5rem; }
-h2 { margin: 0 0 .75rem; font-size: inherit; }
-p { margin: 0 0 1rem; }
-a, a:link, a:visited, a:hover, a:focus, a:active {
-  color: #065ea8;
-  text-underline-offset: .15em;
-}
-a:hover { text-decoration-thickness: .12em; }
-a:focus-visible { outline: .18rem solid currentColor; outline-offset: .18rem; }
-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
-footer { margin-top: 3rem; color: #000; }
-img { width: 300px; height: 300px; object-fit: cover; object-position: center; }
+    :root {
+      --ink: #031863;
+      --muted: #43527c;
+      --rule: #c9cddc;
+      --gutter: clamp(1.25rem, 4vw, 4rem);
+      --section-space: clamp(2.75rem, 6vw, 5rem);
+    }
 
-#publications {
-  font-size: 1rem;
-  color: #000;
-  scroll-margin-top: 1.5rem;
-}
-#publications * {
-  font-size: inherit;
-  color: inherit;
-}
+    * { box-sizing: border-box; }
 
-#publications a,
-#publications a:link,
-#publications a:visited,
-#publications a:hover,
-#publications a:focus,
-#publications a:active {
-  color: #065ea8;
-}
-#publications .pub-topic-nav {
-  display: block;
-  margin: 0 0 .65rem;
-  font-size: inherit;
-  line-height: 1.8;
-}
-#publications .pub-separator {
-  display: inline;
-  padding: 0 .35em;
-}
-#publications .pub-note {
-  margin: 0;
-  color: #000;
-  font-size: inherit;
-}
-#publications .pub-group {
-  margin-top: 2.1rem;
-  scroll-margin-top: 1.5rem;
-}
-#publications .pub-group h3 {
-  position: relative;
-  margin: 0 0 .9rem;
-  padding-left: 1.7rem;
-  font-size: inherit;
-  font-weight: 700;
-  line-height: 1.5;
-}
-#publications .pub-number {
-  position: absolute;
-  left: 0;
-}
-#publications .pub-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-#publications .pub-list > li {
-  margin: 0 0 1.35rem;
-  padding: 0;
-  overflow-wrap: anywhere;
-  break-inside: avoid;
-  scroll-margin-top: 1.5rem;
-}
-#publications .pub-list > li:last-child {
-  margin-bottom: 0;
-}
-#publications .pub-title {
-  display: block;
-  font-weight: 600;
-  line-height: 1.5;
-}
-#publications .pub-meta {
-  display: block;
-  margin-top: .1rem;
-  font-size: inherit;
-  line-height: 1.65;
-}
-#publications .pub-meta strong {
-  font-weight: 650;
-}
-#publications .pub-description {
-  display: block;
-  margin-top: .2rem;
-}
-#publications .pub-links a {
-  display: inline-block;
-  margin-right: .45em;
-}
-#publications .pub-links a:last-child {
-  margin-right: 0;
-}
-#publications .pub-kind {
-  display: block;
-  color: #000;
-  font-size: inherit;
-}
-@media print {
-  #publications .pub-topic-nav {
-    display: none;
-  }
-  #publications .pub-group h3 {
-    break-after: avoid;
-  }
-}
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: white;
+      font: 1.125rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      letter-spacing: -.014em;
+      overflow-wrap: anywhere;
+    }
+
+    h1, h2, h3, p, ul { margin: 0; }
+
+    h1, h2 {
+      font-size: clamp(1.875rem, 4vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -.036em;
+      font-weight: 400;
+    }
+
+    p + p { margin-top: 1em; }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .17em;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    :target { scroll-margin-block-start: 1.75rem; }
+
+    .skip {
+      position: absolute;
+      inset: .5rem auto auto .5rem;
+      padding: .5rem 1rem;
+      background: white;
+      transform: translateY(-160%);
+    }
+
+    .skip:focus { transform: none; }
+
+    nav, .resources, .section-head, .meta, header, footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .5rem 1.5rem;
+    }
+
+    header, footer {
+      justify-content: space-between;
+      padding-inline: var(--gutter);
+      align-items: center;
+    }
+
+    header {
+      border-bottom: 1px solid var(--rule);
+      padding-block: .6rem;
+    }
+
+    header nav {
+      gap: .4rem clamp(1.25rem, 4.5vw, 4rem);
+    }
+
+    header a:not(:hover, :focus-visible) {
+      text-decoration: none;
+    }
+
+    nav a, .resources a { padding-block: .15rem; }
+
+    main {
+      width: min(47.5rem, 100% - 2 * var(--gutter));
+      margin: var(--section-space) auto;
+    }
+
+    main > section + section {
+      margin-top: var(--section-space);
+    }
+
+    main > section > h2, .section-head {
+      margin-bottom: 1.75rem;
+    }
+
+    #about { display: flow-root; }
+
+    .portrait {
+      float: right;
+      max-width: min(12rem, 32%);
+      height: auto;
+      margin: .25rem 0 1rem 1.75rem;
+    }
+
+    .section-head, .meta {
+      justify-content: space-between;
+    }
+
+    /* Publication filters */
+
+    .filter-target {
+      display: block;
+      height: 0;
+    }
+
+    .topics {
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid;
+      gap: .35rem 1.4rem;
+    }
+
+    .topics .all,
+    #pub-topic-molecular-machine-learning:target ~ .topics .molecular,
+    #pub-topic-mathematical-foundations:target ~ .topics .math,
+    #pub-topic-conference-abstracts:target ~ .topics .abstracts {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .filter-target:target ~ .topics .all {
+      font-weight: 400;
+      text-decoration: underline 1px;
+    }
+
+    .pub-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .pub-list li {
+      padding: 2rem 0 2.5rem;
+      border-bottom: 1px solid var(--rule);
+      break-inside: avoid;
+    }
+
+    .meta {
+      margin-bottom: 1rem;
+      gap: .25rem 1.25rem;
+    }
+
+    .meta time {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pub-title {
+      font-size: 1em;
+      line-height: 1.4;
+      margin-bottom: .5rem;
+    }
+
+    .authors, .note {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .authors { margin-top: .35rem; }
+    .authors strong { color: var(--ink); }
+    .pub-description { margin-top: 1rem; }
+    .pub-kind { margin-top: .5rem; }
+
+    .resources {
+      margin-top: .75rem;
+      gap: .3rem 1.5rem;
+    }
+
+    .note { margin-top: 1.25rem; }
+    #connect nav { column-gap: 2rem; }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 1.5rem;
+      font-size: 1rem;
+    }
+
+    @media screen {
+      #pub-topic-molecular-machine-learning:target ~ .pub-list > :not(.molecular),
+      #pub-topic-mathematical-foundations:target ~ .pub-list > :not(.math),
+      #pub-topic-conference-abstracts:target ~ .pub-list > :not(.abstracts),
+      #pub-topic-mathematical-foundations:target ~ .note,
+      #pub-topic-conference-abstracts:target ~ .note {
+        display: none;
+      }
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 52rem) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 1.25rem;
+      }
+
+      header nav { gap: .25rem 1.25rem; }
+
+      header a:not(:hover, :focus-visible) {
+        text-decoration: underline 1px;
+      }
+    }
+
+    @media (max-width: 37rem) {
+      body { font-size: 1.0625rem; }
+
+      .section-head, main > section > h2 {
+        margin-bottom: 1.25rem;
+      }
+
+      .topics {
+        flex-direction: column;
+        gap: .125rem;
+      }
+
+      .topics a, header nav a, #connect a {
+        padding-block: .35rem;
+      }
+
+      header nav {
+        font-size: 1rem;
+        column-gap: .85rem;
+      }
+
+      #connect nav { column-gap: 1rem; }
+
+      .portrait {
+        margin: .2rem 0 .75rem 1rem;
+      }
+
+      .meta {
+        font-size: 1rem;
+        column-gap: 1rem;
+      }
+
+      .pub-list li {
+        padding-block: 1.65rem 2rem;
+      }
+    }
+
+    @media (max-width: 22.5rem) {
+      header nav {
+        display: grid;
+        grid-template-columns: auto auto;
+        column-gap: 2rem;
+      }
+
+      .meta { flex-direction: column; }
+    }
+
+    /* Print layout */
+
+    @media print {
+      :root {
+        --ink: black;
+        --muted: #222;
+        --section-space: 1.5rem;
+      }
+
+      body, .authors, .note { font-size: 10.5pt; }
+
+      h1, h2 {
+        font-size: 17pt;
+        break-after: avoid;
+      }
+
+      header { padding: 0 0 .5rem; }
+      main { width: 100%; }
+
+      main > section > h2, .section-head, .meta {
+        margin-bottom: .5rem;
+      }
+
+      header nav, .skip, .topics, footer a {
+        display: none;
+      }
+
+      .pub-list li { padding-block: .85rem; }
+      .pub-description, .resources { margin-top: .4rem; }
+      .portrait { max-width: 7rem; }
+      footer { padding: .75rem 0; }
+    }
   </style>
 </head>
-<body>
-  <img src="liz_headshot.png" alt="Elizabeth Wood" width="300" height="300">
+
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+
   <header>
     <h1>Elizabeth Wood, PhD</h1>
-    <p>Founder &amp; CEO, JURA Bio</p>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+      <a href="#connect">Connect</a>
+    </nav>
   </header>
-  <main>
-    <section>
-      <h2>About</h2>
+
+  <main id="content">
+
+    <!-- About -->
+
+    <section id="about" aria-labelledby="about-heading">
+      <img class="portrait" src="liz_headshot.png" alt="">
+
+      <h2 id="about-heading">About</h2>
+
       <p>Elizabeth Wood is the founder and CEO of
-        <a href="https://www.jurabio.com/">JURA Bio</a>, where she leads the
-        development of AI-native drug discovery technologies that solve
-        fundamental bottlenecks in biological machine learning.</p>
-      <p>JURA develops <em>de novo</em> AI models that generate the real-world
-        data they need to learn. Under Wood's leadership, JURA has developed an
-        integrated platform combining
-        <a href="https://www.jurabio.com/blog/variationalsynthesis">variational synthesis</a>
-        (1,000T+ real-world designs),
-        <a href="https://www.jurabio.com/blog/scalinginvitro">VISTA screening</a>
-        (1B+ functional measurements per campaign), and
-        <a href="https://www.jurabio.com/blog/leavs">LeaVS</a>
-        (codesign of experiments and learning for orders-of-magnitude
-        information gain). This technology has enabled the discovery of
-        millions of fully functional <em>de novo</em> therapeutic candidates
-        across multiplexed therapeutic targets, validated CAR designs, and
-        TCR-mimicking antibodies against previously hard-to-drug targets.</p>
+        <a href="https://www.jurabio.com/">JURA Bio</a>. Her team builds AI
+        models that design therapeutic antibodies from scratch and guide the
+        laboratory experiments that test them.</p>
+
+      <p>Using
+        <a href="https://www.jurabio.com/blog/variationalsynthesis">variational synthesis</a>,
+        the team turned a model of human antibodies into a physical library of
+        <a href="#pub-manufacturing-aware-generative-models">about 10 quadrillion DNA designs</a>.
+        JURA combines
+        <a href="https://www.jurabio.com/blog/vista">VISTA screening</a>
+        with two machine learning methods,
+        <a href="https://www.jurabio.com/blog/lift">LIFT</a> and
+        <a href="https://www.jurabio.com/blog/leavs">LeaVS</a>, to learn
+        which designs bind to specific targets.</p>
+
+      <p>To build the
+        <a href="https://www.jurabio.com/blog/scalinginvitro">MESA dataset</a>,
+        Wood and her colleagues tested 209 million antibody designs against
+        100 peptide–HLA targets. They evaluated 20.9 billion antibody–target
+        pairs and identified 23,000 selective binders across 86 targets.
+        Their <a href="#pub-ai-steered-experimentation">model predicted binding</a>
+        even when neither the antibody nor the target appeared in its training data.</p>
     </section>
-    <section>
-      <h2>Background</h2>
-      <p>Before founding JURA, Wood was a post-doc in the lab of
+
+    <!-- Publications -->
+
+    <section id="publications" aria-labelledby="publications-heading">
+
+      <span class="filter-target" id="pub-topic-molecular-machine-learning"></span>
+      <span class="filter-target" id="pub-topic-mathematical-foundations"></span>
+      <span class="filter-target" id="pub-topic-conference-abstracts"></span>
+
+      <div class="section-head">
+        <h2 id="publications-heading">Publications</h2>
+        <a href="https://scholar.google.com/citations?user=v32AeGgAAAAJ&amp;hl=en">Google Scholar</a>
+      </div>
+
+      <nav class="topics" aria-label="Filter publications by topic">
+        <a class="all" href="#publications">All</a>
+        <a class="molecular" href="#pub-topic-molecular-machine-learning">Molecular machine learning</a>
+        <a class="math" href="#pub-topic-mathematical-foundations">Mathematical foundations</a>
+        <a class="abstracts" href="#pub-topic-conference-abstracts">Conference abstracts</a>
+      </nav>
+
+      <ul class="pub-list" role="list">
+
+        <li id="pub-ai-steered-experimentation" class="molecular">
+          <div class="meta">
+            <span>Molecular machine learning</span>
+            <time datetime="2026-12-08">December 8, 2026</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://www.biorxiv.org/content/10.64898/2026.12.04.771381v2">AI-Steered Experimentation Scales Discovery and Design of TCR Mimetic Antibodies</a>
+          </h3>
+
+          <p class="venue">bioRxiv preprint</p>
+
+          <p class="authors">
+            Andrei Slabodkin, Kerry Dobbs, Xiao-Bing Cui, Alan N. Amin,
+            Mattia G. Gollub, Kristina Gurung, Eli N. Weinstein*,
+            <strong>Elizabeth B. Wood</strong>*
+          </p>
+
+          <p class="pub-description">
+            The team trained a model on single-cell measurements to predict
+            how antibodies that mimic T cell receptors recognize peptides on
+            human cells. A scaling law described how model performance
+            improved as the dataset grew.
+          </p>
+
+          <p class="pub-kind">
+            Eli Weinstein gave an oral presentation on this work at the
+            <a href="https://aidar-workshop.github.io/2026/papers/">AIDaR workshop at NeurIPS 2026</a>.
+          </p>
+
+          <div class="resources">
+            <a href="https://www.jurabio.com/blog/scalinginvitro"
+               aria-label="Research note for AI-Steered Experimentation Scales Discovery and Design of TCR Mimetic Antibodies">Research note</a>
+          </div>
+        </li>
+
+        <li id="pub-lifting-biomolecular-data-acquisition" class="molecular">
+          <div class="meta">
+            <span>Molecular machine learning</span>
+            <time datetime="2026-12">December 2026</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://openreview.net/pdf?id=FD6jyMD6pj">Lifting Biomolecular Data Acquisition</a>
+          </h3>
+
+          <p class="venue">NeurIPS 2026</p>
+
+          <p class="authors">
+            Andrei Slabodkin, Mattia G. Gollub, Kerry Dobbs, Xiao-Bing Cui,
+            Fang Zhang, Kristina Gurung, <strong>Elizabeth B. Wood</strong>*,
+            Eli N. Weinstein*
+          </p>
+
+          <p class="pub-description">
+            LIFT uses pooled measurements to estimate the activity of
+            individual molecules. In tests with antibodies and cell
+            therapies, the team learned more from each measurement by
+            testing several designs together.
+          </p>
+
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2512.15984"
+               aria-label="Preprint for Lifting Biomolecular Data Acquisition">Preprint</a>
+            <a href="https://www.jurabio.com/blog/lift"
+               aria-label="Research note for Lifting Biomolecular Data Acquisition">Research note</a>
+          </div>
+        </li>
+
+        <li id="pub-continuous-variational-synthesis" class="molecular">
+          <div class="meta">
+            <span>Molecular machine learning</span>
+            <time datetime="2026-09-28">September 28, 2026</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://arxiv.org/abs/2609.35083">Continuous Variational Synthesis</a>
+          </h3>
+
+          <p class="venue">ICLR 2027 (accepted)</p>
+
+          <p class="authors">
+            Alan N. Amin*, Mattia G. Gollub*, Andrei Slabodkin,
+            <strong>Elizabeth B. Wood</strong>, Eli N. Weinstein
+          </p>
+
+          <p class="pub-description">
+            The team trained and fine-tuned models in continuous space
+            before adapting them to DNA synthesis equipment. This improved
+            design quality while preserving sequence diversity.
+          </p>
+
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2609.35083"
+               aria-label="PDF for Continuous Variational Synthesis">PDF</a>
+            <a href="https://www.jurabio.com/blog/cvs"
+               aria-label="Research note for Continuous Variational Synthesis">Research note</a>
+          </div>
+        </li>
+
+        <li id="pub-accelerated-learning" class="molecular">
+          <div class="meta">
+            <span>Molecular machine learning</span>
+            <time datetime="2026-05-02">May 2, 2026</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://proceedings.mlr.press/v300/weinstein26a.html">Accelerated Learning on Large-Scale Screens using Generative Library Models</a>
+          </h3>
+
+          <p class="venue">AISTATS 2026</p>
+
+          <p class="authors">
+            Eli N. Weinstein*, Andrei Slabodkin*, Mattia G. Gollub*,
+            <strong>Elizabeth B. Wood</strong>
+          </p>
+
+          <p class="pub-description">
+            When active antibodies are rare, LeaVS can learn from the
+            active examples alone. A model of the full library accounts
+            for the inactive antibodies that researchers did not sequence.
+          </p>
+
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2510.16612"
+               aria-label="Preprint for Accelerated Learning on Large-Scale Screens using Generative Library Models">Preprint</a>
+            <a href="https://www.jurabio.com/blog/leavs"
+               aria-label="Research note for Accelerated Learning on Large-Scale Screens using Generative Library Models">Research note</a>
+          </div>
+        </li>
+
+        <li id="pub-manufacturing-aware-generative-models" class="molecular">
+          <div class="meta">
+            <span>Molecular machine learning</span>
+            <time datetime="2026-03-17">March 17, 2026</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://doi.org/10.1038/s41587-026-03020-8">Manufacturing-aware generative models enable petascale synthesis of designed DNA</a>
+          </h3>
+
+          <p class="venue">Nature Biotechnology</p>
+
+          <p class="authors">
+            Eli N. Weinstein*, Mattia G. Gollub*, Andrei Slabodkin*,
+            Kerry Dobbs*, Xiao-Bing Cui*, Cameron L. Gardner, Ryan J. Grant,
+            Kristina Gurung, Amira Bailey, Alan N. Amin, George M. Church,
+            <strong>Elizabeth B. Wood</strong>
+          </p>
+
+          <p class="pub-description">
+            The team used a generative model to guide DNA synthesis and
+            verified the resulting antibody library by sequencing. The
+            authors estimate that this approach can cut synthesis costs
+            per design by a factor of up to one trillion.
+          </p>
+
+          <p class="pub-kind">
+            An earlier version won a
+            <a href="https://eweinstein.github.io/#publications">Best Paper Award at MoML 2024</a>
+            (top four).
+          </p>
+
+          <div class="resources">
+            <a href="https://www.jurabio.com/blog/variationalsynthesis"
+               aria-label="Research note for Manufacturing-aware generative models enable petascale synthesis of designed DNA">Research note</a>
+          </div>
+        </li>
+
+        <li id="pub-tcr-mimetic-car" class="abstracts">
+          <div class="meta">
+            <span>Conference abstract</span>
+            <time datetime="2025-11-04">November 4, 2025</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://jitc.bmj.com/content/13/Suppl_2/A329">Discovery and characterization of a first-in-class de novo AI-designed TCR-mimetic-CAR targeting HLA-A2:01+ PRAME+ cancers</a>
+          </h3>
+
+          <p class="venue">
+            SITC · Journal for ImmunoTherapy of Cancer · Abstract 293
+          </p>
+
+          <p class="authors">
+            Kerry Dobbs, Xiao-Bing Cui, Fang Zhang, Kristina Gurung,
+            Amira Bailey, Mattia Gollub, Andrei Slabodkin, Eli N. Weinstein,
+            <strong>Elizabeth Wood</strong>
+          </p>
+
+          <p class="pub-description">
+            In laboratory tests, engineered T and NKT cells killed
+            PRAME-positive cancer cells. The researchers observed no
+            activity against the target-negative cancer cells or normal
+            human cells they tested.
+          </p>
+        </li>
+
+        <li id="pub-causal-effects-t-cell-receptors" class="molecular">
+          <div class="meta">
+            <span>Molecular machine learning</span>
+            <time datetime="2024-10-18">October 18, 2024</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://arxiv.org/abs/2410.14127">Estimating the Causal Effects of T Cell Receptors</a>
+          </h3>
+
+          <p class="venue">
+            arXiv preprint · Revised
+            <time datetime="2026-09">September 2026</time>
+          </p>
+
+          <p class="authors">
+            Eli N. Weinstein, <strong>Elizabeth B. Wood</strong>,
+            David M. Blei
+          </p>
+
+          <p class="pub-description">
+            The authors used natural variation in how T cells generate
+            receptors to estimate how individual receptor sequences affect
+            patient outcomes. They applied the method to study COVID-19
+            severity.
+          </p>
+        </li>
+
+        <li id="pub-category-theoretic-protein-materials" class="math">
+          <div class="meta">
+            <span>Mathematical foundations</span>
+            <time datetime="2011-09-08">September 8, 2011</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://doi.org/10.1371/journal.pone.0023911">Category Theoretic Analysis of Hierarchical Protein Materials and Social Networks</a>
+          </h3>
+
+          <p class="venue">PLOS ONE</p>
+
+          <p class="authors">
+            David I. Spivak, Tristan Giesa,
+            <strong>Elizabeth Wood</strong>, Markus J. Buehler
+          </p>
+
+          <p class="pub-description">
+            Uses category-theoretic ologs to formalize structure–function
+            relationships and draw precise analogies between protein
+            materials and social networks.
+          </p>
+        </li>
+
+        <li id="pub-maximum-entropy-scale-invariant" class="math">
+          <div class="meta">
+            <span>Mathematical foundations</span>
+            <time datetime="2010-09-09">September 9, 2010</time>
+          </div>
+
+          <h3 class="pub-title">
+            <a href="https://doi.org/10.1103/PhysRevLett.105.118701">Maximum Entropy Distributions of Scale-Invariant Processes</a>
+          </h3>
+
+          <p class="venue">Physical Review Letters</p>
+
+          <p class="authors">
+            Veronica Nieves, Jingfeng Wang, Rafael L. Bras,
+            <strong>Elizabeth Wood</strong>
+          </p>
+
+          <p class="pub-description">
+            Derives a maximum-entropy description of scale-invariant
+            natural processes from their scaling properties and
+            macroscopic observables.
+          </p>
+        </li>
+
+      </ul>
+
+      <p class="note">* Equal contribution</p>
+    </section>
+
+    <!-- Background -->
+
+    <section id="background" aria-labelledby="background-heading">
+      <h2 id="background-heading">Background</h2>
+
+      <p>Before founding JURA, Wood was a postdoctoral researcher in the lab of
         <a href="https://cohenweb.rc.fas.harvard.edu/">Adam Cohen</a> at
-        Harvard's Department of Chemistry and Physics. She started her PhD with
+        Harvard’s Department of Chemistry and Physics. She started her PhD with
         <a href="https://belcher.mit.edu/">Angela Belcher</a> and
         <a href="https://mbuehler.org/">Markus Buehler</a> at MIT, and finished
         it under the supervision of
         <a href="https://www.dtu.dk/english/person/claus-helix-nielsen">Claus Helix-Nielsen</a>
         at the Technical University of Denmark, Departments of Physics and Civil
         and Environmental Engineering.</p>
-      <p>She has also worked at the University of Copenhagen's SBiN Lab with
+
+      <p>She has also worked at the University of Copenhagen’s SBiN Lab with
         <a href="https://www.lindorff-larsen.org/">Kresten Lindorff-Larsen</a>,
         integrating computational methods with experimental studies to better
         predict RNA structure and to understand how the ability of proteins to
         change their shape helps modulate their function.</p>
     </section>
-    <section>
-      <h2>Affiliations &amp; Service</h2>
-      <p>Wood is an affiliate member of the
-        <a href="https://www.aicentre.dk">Pioneer Centre for Artificial Intelligence</a>
-        and serves on the board of Project Clio, a Massachusetts-based
-        non-profit. She was previously a visiting scientist at the
+
+    <!-- Affiliations and service -->
+
+    <section id="affiliations" aria-labelledby="affiliations-heading">
+      <h2 id="affiliations-heading">Affiliations &amp; Service</h2>
+
+      <p>Wood serves as an advisor to Candy Tx and sits on the board of
+        Project Clio, a Massachusetts-based nonprofit. She is an affiliate
+        member of the
+        <a href="https://www.aicentre.dk">Pioneer Centre for Artificial Intelligence</a>.</p>
+
+      <p>She was previously a visiting scientist at the
         <a href="https://www.broadinstitute.org/">Broad Institute of Harvard and MIT</a>,
         where she served on the founding steering committee of the
         <a href="https://www.broadinstitute.org/mia">Models, Inference &amp; Algorithms (MIA) Initiative</a>
@@ -196,136 +692,24 @@ img { width: 300px; height: 300px; object-fit: cover; object-position: center; }
         Learning Meaningful Representations of Life (LMRL).</p>
     </section>
 
-<section id="publications" aria-labelledby="publications-heading">
-  <h2 id="publications-heading">Publications</h2>
-  <nav class="pub-topic-nav" aria-label="Publication topics">
-      <a href="#pub-topic-molecular-machine-learning">Molecular machine learning</a>
-      <span class="pub-separator" aria-hidden="true">·</span>
-      <a href="#pub-topic-mathematical-foundations">Mathematical foundations</a>
-      <span class="pub-separator" aria-hidden="true">·</span>
-      <a href="#pub-topic-conference-abstracts">Conference abstracts</a>
-  </nav>
-  <p class="pub-note">
-    Selected papers, preprints, and conference abstracts
-    <span class="pub-separator" aria-hidden="true">·</span>
-    <a href="https://scholar.google.com/citations?user=v32AeGgAAAAJ&amp;hl=en">Google Scholar</a>
-  </p>
+    <!-- Connect -->
 
-  <section class="pub-group" id="pub-topic-molecular-machine-learning" aria-labelledby="pub-heading-molecular-machine-learning">
-    <h3 id="pub-heading-molecular-machine-learning"><span class="pub-number" aria-hidden="true">1.</span> Molecular machine learning</h3>
-    <ul class="pub-list" role="list">
+    <section id="connect" aria-labelledby="connect-heading">
+      <h2 id="connect-heading">Connect</h2>
 
-    <li id="pub-continuous-variational-synthesis">
-      <span class="pub-title">Continuous Variational Synthesis</span>
-      <span class="pub-meta">
-        Alan N. Amin, Mattia G. Gollub, Andrei Slabodkin, <strong>Elizabeth B. Wood</strong>, Eli N. Weinstein
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2026">2026</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>JURA Bio preprint</cite>
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://static1.squarespace.com/static/66db3a552002432ff6a39dae/t/6ab50d4b17ee7971ca450623/1790250315457/cvs.pdf" aria-label="preprint (PDF): Continuous Variational Synthesis">preprint (PDF)</a> <a href="https://www.jurabio.com/blog/cvs" aria-label="blog: Continuous Variational Synthesis">blog</a></span>
-      </span>
-      <span class="pub-description">Continuous-space training and post-training quantization make variational synthesis models easier to pre-train, fine-tune, and adapt to synthesis hardware.</span>
-    </li>
-
-    <li id="pub-manufacturing-aware-generative-models">
-      <span class="pub-title">Manufacturing-aware generative models enable petascale synthesis of designed DNA</span>
-      <span class="pub-meta">
-        Eli N. Weinstein, Mattia G. Gollub, Andrei Slabodkin, Kerry Dobbs, Xiao-Bing Cui, Cameron L. Gardner, Ryan J. Grant, Kristina Gurung, Amira Bailey, Alan N. Amin, George M. Church, <strong>Elizabeth B. Wood</strong>
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2026">2026</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>Nature Biotechnology</cite>
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://doi.org/10.1038/s41587-026-03020-8" aria-label="paper: Manufacturing-aware generative models enable petascale synthesis of designed DNA">paper</a> <a href="https://www.jurabio.com/blog/variationalsynthesis" aria-label="blog: Manufacturing-aware generative models enable petascale synthesis of designed DNA">blog</a></span>
-      </span>
-      <span class="pub-description">Manufacturing-aware generative models turn controlled stochastic DNA synthesis into a physical sampling algorithm, enabling designed libraries at petascale.</span>
-    </li>
-
-    <li id="pub-accelerated-learning">
-      <span class="pub-title">Accelerated Learning on Large Scale Screens using Generative Library Models</span>
-      <span class="pub-meta">
-        Eli N. Weinstein, Andrei Slabodkin, Mattia G. Gollub, <strong>Elizabeth B. Wood</strong>
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2026">2026</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>AISTATS</cite>
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://arxiv.org/abs/2510.16612" aria-label="preprint: Accelerated Learning on Large Scale Screens using Generative Library Models">preprint</a> <a href="https://openreview.net/forum?id=CVQioqHorp" aria-label="conference: Accelerated Learning on Large Scale Screens using Generative Library Models">conference</a> <a href="https://www.jurabio.com/blog/leavs" aria-label="blog: Accelerated Learning on Large Scale Screens using Generative Library Models">blog</a></span>
-      </span>
-      <span class="pub-description">Co-designs high-throughput screens and inference to learn from rare active sequences, using a generative library model to account for unmeasured negatives.</span>
-    </li>
-
-    <li id="pub-lifting-biomolecular-data-acquisition">
-      <span class="pub-title">Lifting Biomolecular Data Acquisition</span>
-      <span class="pub-meta">
-        Eli N. Weinstein, Andrei Slabodkin, Mattia G. Gollub, Kerry Dobbs, Xiao-Bing Cui, Fang Zhang, Kristina Gurung, <strong>Elizabeth B. Wood</strong>
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2026">2026</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>NeurIPS</cite> (accepted)
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://arxiv.org/abs/2512.15984" aria-label="preprint: Lifting Biomolecular Data Acquisition">preprint</a></span>
-      </span>
-      <span class="pub-description">Extends compressed sensing to learned molecular activity functions, extracting more information from pooled high-throughput measurements.</span>
-    </li>
-
-    <li id="pub-causal-effects-t-cell-receptors">
-      <span class="pub-title">Estimating the Causal Effects of T Cell Receptors</span>
-      <span class="pub-meta">
-        Eli N. Weinstein, <strong>Elizabeth B. Wood</strong>, David M. Blei
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2024">2024</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>arXiv preprint</cite>
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://arxiv.org/abs/2410.14127" aria-label="preprint: Estimating the Causal Effects of T Cell Receptors">preprint</a></span>
-      </span>
-      <span class="pub-description">Uses naturally randomized T-cell receptor generation to estimate how individual receptor sequences affect patient outcomes from observational repertoire data.</span>
-    </li>
-    </ul>
-  </section>
-  <section class="pub-group" id="pub-topic-mathematical-foundations" aria-labelledby="pub-heading-mathematical-foundations">
-    <h3 id="pub-heading-mathematical-foundations"><span class="pub-number" aria-hidden="true">2.</span> Mathematical foundations</h3>
-    <ul class="pub-list" role="list">
-
-    <li id="pub-category-theoretic-protein-materials">
-      <span class="pub-title">Category Theoretic Analysis of Hierarchical Protein Materials and Social Networks</span>
-      <span class="pub-meta">
-        David I. Spivak, Tristan Giesa, <strong>Elizabeth Wood</strong>, Markus J. Buehler
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2011">2011</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>PLOS ONE</cite>
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://doi.org/10.1371/journal.pone.0023911" aria-label="paper: Category Theoretic Analysis of Hierarchical Protein Materials and Social Networks">paper</a></span>
-      </span>
-      <span class="pub-description">Uses category-theoretic ologs to formalize structure–function relationships and draw precise analogies between protein materials and social networks.</span>
-    </li>
-
-    <li id="pub-maximum-entropy-scale-invariant">
-      <span class="pub-title">Maximum Entropy Distributions of Scale-Invariant Processes</span>
-      <span class="pub-meta">
-        Veronica Nieves, Jingfeng Wang, Rafael L. Bras, <strong>Elizabeth Wood</strong>
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2010">2010</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>Physical Review Letters</cite>
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://doi.org/10.1103/PhysRevLett.105.118701" aria-label="paper: Maximum Entropy Distributions of Scale-Invariant Processes">paper</a></span>
-      </span>
-      <span class="pub-description">Derives a maximum-entropy description of scale-invariant natural processes from their scaling properties and macroscopic observables.</span>
-    </li>
-    </ul>
-  </section>
-  <section class="pub-group" id="pub-topic-conference-abstracts" aria-labelledby="pub-heading-conference-abstracts">
-    <h3 id="pub-heading-conference-abstracts"><span class="pub-number" aria-hidden="true">3.</span> Conference abstracts</h3>
-    <ul class="pub-list" role="list">
-
-    <li id="pub-tcr-mimetic-car">
-      <span class="pub-title">Discovery and characterization of a first-in-class de novo AI-designed TCR-mimetic-CAR targeting HLA-A2:01+ PRAME+ cancers</span>
-      <span class="pub-meta">
-        Kerry Dobbs, Xiao-Bing Cui, Fang Zhang, …, <strong>Elizabeth Wood</strong>
-        <span class="pub-separator" aria-hidden="true">·</span> <time datetime="2025">2025</time>
-        <span class="pub-separator" aria-hidden="true">·</span> <cite>SITC · Journal for ImmunoTherapy of Cancer</cite>
-        <span class="pub-separator" aria-hidden="true">·</span> <span class="pub-links"><a href="https://jitc.bmj.com/content/13/Suppl_2/A329" aria-label="abstract: Discovery and characterization of a first-in-class de novo AI-designed TCR-mimetic-CAR targeting HLA-A2:01+ PRAME+ cancers">abstract</a></span>
-      </span>
-      <span class="pub-kind">Conference abstract 293</span>
-    </li>
-    </ul>
-  </section>
-
-</section>
-
-    <section>
-      <h2>Connect</h2>
       <nav aria-label="Professional profiles">
         <a href="https://scholar.google.com/citations?user=v32AeGgAAAAJ&amp;hl=en">Google Scholar</a>
         <a href="https://www.linkedin.com/in/elizabethwood/">LinkedIn</a>
         <a href="https://bsky.app/profile/lizbwood.bsky.social">Bluesky</a>
       </nav>
     </section>
+
   </main>
-  <footer><small>&copy; 2026 Elizabeth Wood</small></footer>
+
+  <footer>
+    <span>&copy; 2026 Elizabeth Wood</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
 </body>
 </html>
